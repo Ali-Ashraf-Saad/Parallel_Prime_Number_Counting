@@ -5,6 +5,8 @@
  * Usage:
  *   mpicc parallel.c -o parallel
  *   mpirun -np P ./parallel N
+ * EX:
+ *   mpirun -np 4 ./parallel 100
  * 
  * P -> number of processes
  * Counts prime numbers in the inclusive range [2, N].
