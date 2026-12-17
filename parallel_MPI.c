@@ -1,12 +1,12 @@
 /*
- * parallel.c
+ * parallel_MPI.c
  * MPI parallel prime-counting program.
  *
  * Usage:
- *   mpicc parallel.c -o parallel
- *   mpirun -np P ./parallel N
+ *   mpicc parallel_MPI.c -o parallel_MPI
+ *   mpirun -np P ./parallel_MPI N
  * EX:
- *   mpirun -np 4 ./parallel 100
+ *   mpirun -np 4 ./parallel_MPI 100
  * 
  * P -> number of processes
  * Counts prime numbers in the inclusive range [2, N].
@@ -16,7 +16,7 @@
 #include <stdlib.h>
 #include <mpi.h>
 
-int is_prime(long long n) // Zeyad
+int is_prime(long long n)
 {
     if (n < 2)
         return 0;
@@ -34,7 +34,7 @@ int is_prime(long long n) // Zeyad
     return 1;
 }
 
-int main(int argc, char *argv[]) //Ali
+int main(int argc, char *argv[])
 {
     int rank, size;
     long long N, local_count = 0, total_count = 0;
